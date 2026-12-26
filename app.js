@@ -3120,16 +3120,16 @@ const PROMISE_MARKS = {
 const PROMISE_GROUPS = [
   { name:"Sleep and daily routine", items:[
     { k:"sleep", t:"sleep", label:"Sleep and wake-up", short:"Sleep and wake" },
-    { k:"read",  t:"dur", min:30, legacy:"bool", label:"Reading a book (9:30–10:30 p.m.)", short:"Reading 30 min" },
+    { k:"read",  t:"dur", min:30, legacy:"bool", label:"Reading a book ", short:"Reading 30 min" },
     { k:"nap",   t:"dur", max:60, legacy:"bool", none:"No nap", label:"Afternoon nap", short:"Nap 1 h max" },
     { k:"meals", t:"meals", label:"Meal times", short:"Meals on time" }
   ]},
   { name:"Study and career", items:[
-    { k:"ielts",  t:"dur", min:180, legacy:"hours", label:"IELTS preparation", short:"IELTS 3 h" },
+    { k:"ielts",  t:"dur", min:60, lega6:"hour", label:"IELTS preparation", short:"IELTS 1 h" },
     { k:"papers", t:"dur", min:1, legacy:"bool", rule:"Ticks once you log any time", label:"Reading research papers", short:"Research papers" },
     { k:"skills", t:"skills", goal:180, label:"Learning new skills", short:"New skills 3 h" },
     { k:"phd",    t:"weekly", label:"PhD applications this week", step:1, goal:1, short:"PhD applications" },
-    { k:"github", t:"weeklyDur", goal:180, legacy:"hours", label:"GitHub project time this week", short:"GitHub project" }
+    { k:"github", t:"weeklyDur", goal:60, legacy:"hours", label:"GitHub project time this week", short:"GitHub project" }
   ]},
   { name:"Health and fitness", items:[
     { k:"run",       t:"freq",    label:"Went running or walking", target:3, short:"Run or walk" },
