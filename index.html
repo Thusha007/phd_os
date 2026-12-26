@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhD OS — Aerospace Research Operating System</title>
+<meta name="description" content="Personal PhD Operating System for aerospace research preparation.">
+
+<!-- Typography: Space Grotesk (display) · Inter (body) · JetBrains Mono (telemetry) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient orbital background -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-grad"></div>
+  <div class="sky-grid"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 2c3 3.5 4 7.5 4 11l3 4-4-1c-1 2-2 3-3 4-1-1-2-2-3-4l-4 1 3-4c0-3.5 1-7.5 4-11z"/>
+          <circle cx="12" cy="10" r="1.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">PhD&nbsp;OS</span>
+        <span class="brand-sub">Aerospace · Mission 2027</span>
+      </div>
+      <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">✕</button>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <span class="nav-section">Mission control</span>
+      <a href="#/dashboard" data-route="dashboard" class="nav-item"><span class="nav-ico">◈</span>Dashboard</a>
+      <a href="#/journal" data-route="journal" class="nav-item"><span class="nav-ico">✎</span>Daily Journal</a>
+      <a href="#/promises" data-route="promises" class="nav-item"><span class="nav-ico">✓</span>Daily Promises</a>
+      <a href="#/tasks" data-route="tasks" class="nav-item"><span class="nav-ico">☰</span>Tasks</a>
+      <a href="#/timeline" data-route="timeline" class="nav-item"><span class="nav-ico">⇢</span>Timeline</a>
+
+      <span class="nav-section">Research</span>
+      <a href="#/literature" data-route="literature" class="nav-item"><span class="nav-ico">▤</span>Literature</a>
+      <a href="#/links" data-route="links" class="nav-item"><span class="nav-ico">❐</span>Web Links</a>
+      <a href="#/graph" data-route="graph" class="nav-item"><span class="nav-ico">◉</span>Knowledge Graph</a>
+      <a href="#/direction" data-route="direction" class="nav-item"><span class="nav-ico">➤</span>Direction Analysis</a>
+      <a href="#/ideas" data-route="ideas" class="nav-item"><span class="nav-ico">✦</span>Idea Bank</a>
+      <a href="#/publications" data-route="publications" class="nav-item"><span class="nav-ico">✉</span>Publications</a>
+
+      <span class="nav-section">Growth</span>
+      <a href="#/skills" data-route="skills" class="nav-item"><span class="nav-ico">▲</span>Skill Tracker</a>
+      <a href="#/courses" data-route="courses" class="nav-item"><span class="nav-ico">✱</span>Courses</a>
+      <a href="#/plan" data-route="plan" class="nav-item"><span class="nav-ico">◷</span>6-Week Upskilling Plan</a>
+      <a href="#/gap" data-route="gap" class="nav-item"><span class="nav-ico">⚖</span>Skill Gap Analysis</a>
+      <a href="#/readiness" data-route="readiness" class="nav-item"><span class="nav-ico">◐</span>Readiness Engine</a>
+      <a href="#/mentor" data-route="mentor" class="nav-item"><span class="nav-ico">☉</span>AI Mentor</a>
+
+      <span class="nav-section">Applications</span>
+      <a href="#/universities" data-route="universities" class="nav-item"><span class="nav-ico">⌂</span>Universities</a>
+      <a href="#/supervisors" data-route="supervisors" class="nav-item"><span class="nav-ico">☺</span>Supervisors</a>
+      <a href="#/opportunities" data-route="opportunities" class="nav-item"><span class="nav-ico">⚑</span>Opportunities</a>
+
+      <span class="nav-section">Reviews & data</span>
+      <a href="#/weekly" data-route="weekly" class="nav-item"><span class="nav-ico">▷</span>Weekly Review</a>
+      <a href="#/monthly" data-route="monthly" class="nav-item"><span class="nav-ico">▶</span>Monthly Review</a>
+      <a href="#/analytics" data-route="analytics" class="nav-item"><span class="nav-ico">∿</span>Analytics</a>
+      <a href="#/search" data-route="search" class="nav-item"><span class="nav-ico">⌕</span>Global Search</a>
+      <a href="#/data" data-route="data" class="nav-item"><span class="nav-ico">⇅</span>Export / Import</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="mini-count" id="sideCountdown" title="Time until 1 January 2027">T-000d 00:00</div>
+      <div class="sidebar-note">Local-first · Firebase-ready</div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn burger" id="burger" aria-label="Open navigation">☰</button>
+      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+      <div class="topbar-spacer"></div>
+      <div class="top-search">
+        <span class="top-search-ico">⌕</span>
+        <input id="topSearch" type="search" placeholder="Search everything…  ( / )" autocomplete="off">
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark / light mode" title="Toggle theme">◐</button>
+      <button class="btn btn-primary" id="quickAddBtn" title="Quick add (N)">＋ New</button>
+    </header>
+
+    <main class="content" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Modal + toast roots -->
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
